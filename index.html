@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bizm | B'z TRIBUTE BAND — NEXT LIVE 2026.08.08 小岩オルフェウス</title>
+<meta name="description" content="B'zコピーバンド Bizm 公式ページ。次回ライブは2026年8月8日(土) 小岩オルフェウスにて開催。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #121010;
+  --ink-2: #1b1817;
+  --paper: #f4efe6;
+  --red: #e62e2e;
+  --amber: #f5a623;
+  --gray: #8a8380;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+.anton { font-family: "Anton", "Noto Sans JP", sans-serif; letter-spacing: .02em; }
+
+/* ===== 共通 ===== */
+section { padding: 88px 20px; max-width: 1080px; margin: 0 auto; }
+.sec-head {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  color: var(--paper);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.sec-head .accent { color: var(--red); }
+.sec-sub {
+  color: var(--amber);
+  font-size: .8rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  margin-bottom: 44px;
+  font-weight: 700;
+}
+.sec-sub::before { content: "— "; color: var(--red); }
+
+/* ===== ナビ ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 22px;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(244,239,230,.08);
+}
+nav .brand { display: block; text-decoration: none; }
+nav .brand img { display: block; height: 36px; width: auto; mix-blend-mode: screen; }
+nav ul { display: flex; gap: 22px; list-style: none; }
+nav a { color: var(--paper); text-decoration: none; font-size: .78rem; letter-spacing: .18em; font-weight: 700; }
+nav a:hover { color: var(--amber); }
+@media (max-width: 640px) { nav ul { display: none; } }
+
+/* ===== ヒーロー ===== */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; position: relative;
+  padding: 120px 20px 80px;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 30%, rgba(230,46,46,.22), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 78% 68%, rgba(245,166,35,.13), transparent 70%),
+    var(--ink);
+}
+.hero::after { /* ざらつき */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.28) 2px 3px);
+}
+.hero .kicker {
+  color: var(--amber); letter-spacing: .5em; font-size: .8rem; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 18px;
+}
+.hero h1 { line-height: 0; }
+.hero h1 img {
+  width: clamp(280px, 62vw, 680px); height: auto;
+  mix-blend-mode: screen;
+}
+.hero .tagline { margin-top: 20px; font-weight: 700; letter-spacing: .3em; font-size: clamp(.8rem, 2.4vw, 1rem); }
+.hero .tagline b { color: var(--red); }
+.hero .next-strip {
+  margin-top: 46px;
+  display: inline-flex; align-items: center; gap: 16px;
+  border: 1px solid var(--amber); color: var(--amber);
+  padding: 10px 26px; font-weight: 900; letter-spacing: .16em;
+  text-decoration: none; font-size: clamp(.8rem, 2.6vw, 1rem);
+  transition: background .2s, color .2s;
+}
+.hero .next-strip:hover { background: var(--amber); color: var(--ink); }
+.hero .scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); color: var(--gray); font-size: .7rem; letter-spacing: .3em; }
+
+/* ===== チケット半券 ===== */
+.ticket-wrap { display: flex; justify-content: center; }
+.ticket {
+  display: flex; width: min(880px, 100%);
+  background: var(--paper); color: var(--ink);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.4);
+  transform: rotate(-1.2deg);
+  position: relative;
+}
+.ticket-main { flex: 1 1 auto; padding: clamp(22px, 4.5vw, 42px); min-width: 0; }
+.ticket-main .event-name {
+  font-size: .78rem; font-weight: 900; letter-spacing: .2em; color: var(--red);
+  border: 2px solid var(--red); display: inline-block; padding: 2px 10px; margin-bottom: 14px;
+}
+.ticket-main h3 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(1.7rem, 7vw, 4.2rem);
+  line-height: 1; color: var(--ink);
+}
+.ticket-main h3 .dow { font-size: .45em; color: var(--red); }
+.ticket-main .venue { margin-top: 10px; font-weight: 900; font-size: clamp(1rem, 3vw, 1.3rem); }
+.ticket-main .venue small { display: block; font-weight: 500; color: #55504d; font-size: .72em; }
+.ticket-times { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
+.ticket-times .t { border-top: 3px solid var(--ink); padding-top: 6px; min-width: 108px; }
+.ticket-times .t .lbl { font-size: .68rem; font-weight: 900; letter-spacing: .25em; color: var(--red); }
+.ticket-times .t .val { font-family: "Anton", sans-serif; font-size: 1.7rem; }
+.ticket-times .t .val small { font-family: "Noto Sans JP", sans-serif; font-size: .55em; font-weight: 700; color: #55504d; }
+.ticket-main .note { margin-top: 16px; font-size: .74rem; color: #55504d; }
+.ticket-main .contact {
+  margin-top: 14px; font-size: .86rem; font-weight: 900;
+  border: 2px dashed var(--red); display: inline-block; padding: 6px 14px;
+}
+.ticket-main .contact a { color: var(--red); text-decoration: none; word-break: break-all; }
+.ticket-main .contact a:hover { text-decoration: underline; }
+/* ミシン目 */
+.perforation {
+  flex: 0 0 0; border-left: 3px dashed rgba(18,16,16,.45);
+  position: relative; margin: 0 2px;
+}
+.perforation::before, .perforation::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 26px; border-radius: 50%; background: var(--ink);
+}
+.perforation::before { top: -13px; }
+.perforation::after { bottom: -13px; }
+/* 半券スタブ */
+.ticket-stub {
+  flex: 0 0 168px;
+  padding: 22px 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;
+  text-align: center;
+}
+.ticket-stub .admit {
+  font-family: "Anton", sans-serif; font-size: 1.05rem; letter-spacing: .18em;
+  color: var(--red); writing-mode: vertical-rl; text-orientation: mixed;
+}
+.ticket-stub .stub-date { font-family: "Anton", sans-serif; font-size: 1.15rem; }
+.barcode {
+  width: 44px; height: 130px;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--ink) 0 2px, transparent 2px 4px,
+    var(--ink) 4px 7px, transparent 7px 9px,
+    var(--ink) 9px 10px, transparent 10px 14px,
+    var(--ink) 14px 18px, transparent 18px 20px
+  );
+}
+.ticket-stub .serial { font-size: .6rem; letter-spacing: .12em; color: #55504d; }
+@media (max-width: 560px) {
+  .ticket { flex-direction: column; transform: rotate(0); }
+  .perforation { border-left: none; border-top: 3px dashed rgba(18,16,16,.45); margin: 2px 0; }
+  .perforation::before { top: -13px; left: -13px; transform: none; }
+  .perforation::after { bottom: auto; top: -13px; left: auto; right: -13px; transform: none; }
+  .ticket-stub { flex-direction: row; flex-basis: auto; }
+  .ticket-stub .admit { writing-mode: horizontal-tb; }
+  .barcode { width: 130px; height: 44px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 14px, var(--ink) 14px 18px, transparent 18px 20px); }
+}
+
+/* ===== メンバー ===== */
+.members-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.member {
+  background: var(--ink-2);
+  border: 1px solid rgba(244,239,230,.1);
+  border-top: 4px solid var(--red);
+  padding: 22px 16px 18px;
+  text-align: center;
+  transition: transform .18s, border-color .18s;
+}
+.member:hover { transform: translateY(-4px); border-top-color: var(--amber); }
+.member .part {
+  font-family: "Anton", sans-serif; font-size: 1.9rem; color: var(--amber); line-height: 1;
+}
+.member .name { margin-top: 10px; font-weight: 900; font-size: 1.05rem; }
+.member .name-en { color: var(--gray); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
+
+/* ===== フォト ===== */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.photo-grid figure {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  background: var(--ink-2); border: 1px solid rgba(244,239,230,.1);
+}
+.photo-grid img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(1.05) contrast(1.05);
+  transition: transform .3s, opacity .45s;
+}
+.photo-grid figure:hover img { transform: scale(1.04); }
+.photo-grid .ph-placeholder {
+  position: absolute; inset: 0; display: none;
+  align-items: center; justify-content: center; flex-direction: column; gap: 6px;
+  color: var(--gray); font-size: .75rem; letter-spacing: .2em;
+}
+.photo-grid .ph-placeholder::before { content: "PHOTO"; font-family: "Anton", sans-serif; font-size: 1.4rem; color: rgba(244,239,230,.25); }
+.photo-grid figure.noimg img { display: none; }
+.photo-grid figure.noimg .ph-placeholder { display: flex; }
+
+/* ===== サウンド ===== */
+.sound-box {
+  background: var(--ink-2); border: 1px solid rgba(244,239,230,.1);
+  border-left: 6px solid var(--amber);
+  padding: 26px; max-width: 720px;
+}
+.sound-box .sound-title { font-weight: 900; margin-bottom: 4px; }
+.sound-box .sound-title span { color: var(--amber); font-size: .75rem; letter-spacing: .2em; margin-left: 10px; }
+.yt-wrap { position: relative; aspect-ratio: 16 / 9; margin-top: 14px; background: #000; }
+.yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ===== ライブ履歴 ===== */
+.history { max-width: 720px; }
+.history .h-item {
+  display: grid; grid-template-columns: 130px 1fr; gap: 20px;
+  padding: 22px 0; border-bottom: 1px solid rgba(244,239,230,.12);
+}
+.history .h-date { font-family: "Anton", sans-serif; color: var(--red); font-size: 1.3rem; line-height: 1.15; }
+.history .h-body .h-title { font-weight: 900; font-size: 1.05rem; }
+.history .h-body .h-venue { color: var(--amber); font-size: .82rem; font-weight: 700; }
+.history .h-body .h-set { margin-top: 10px; color: var(--gray); font-size: .82rem; line-height: 1.9; }
+@media (max-width: 520px) { .history .h-item { grid-template-columns: 1fr; gap: 6px; } }
+
+/* ===== フッター ===== */
+footer {
+  border-top: 1px solid rgba(244,239,230,.1);
+  padding: 44px 20px 60px; text-align: center; color: var(--gray); font-size: .74rem;
+}
+footer .f-logo { margin-bottom: 10px; display: flex; justify-content: center; }
+footer .f-logo img { height: 52px; width: auto; mix-blend-mode: screen; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top"><img src="assets/logo/bizm-logo.jpg" alt="Bízm"></a>
+  <ul>
+    <li><a href="#live">NEXT LIVE</a></li>
+    <li><a href="#members">MEMBERS</a></li>
+    <li><a href="#photos">PHOTOS</a></li>
+    <li><a href="#sound">SOUND</a></li>
+    <li><a href="#history">HISTORY</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <p class="kicker">B'z Tribute Band</p>
+  <h1><img src="assets/logo/bizm-logo-hero.jpg" alt="Bízm — Inherit the Spirit of B'z"></h1>
+  <p class="tagline">魂の<b>B'z</b>カバー、再び小岩へ。</p>
+  <a class="next-strip" href="#live">NEXT LIVE ▸ 2026.08.08 SAT — 小岩オルフェウス</a>
+  <div class="scroll">SCROLL ▼</div>
+</header>
+
+<!-- ===== NEXT LIVE ===== -->
+<section id="live">
+  <h2 class="sec-head">NEXT <span class="accent">LIVE</span></h2>
+  <p class="sec-sub">Ticket Information</p>
+
+  <div class="ticket-wrap">
+    <div class="ticket">
+      <div class="ticket-main">
+        <span class="event-name">AARFes Vol.136 B'z Special</span>
+        <h3>2026.08.08 <span class="dow">SAT</span></h3>
+        <p class="venue">小岩オルフェウス
+          <small>東京都江戸川区・JR総武線 小岩駅</small>
+        </p>
+        <div class="ticket-times">
+          <div class="t"><div class="lbl">OPEN</div><div class="val">--:--<small>（確認中）</small></div></div>
+          <div class="t"><div class="lbl">START</div><div class="val">--:--<small>（確認中）</small></div></div>
+          <div class="t"><div class="lbl">TICKET</div><div class="val">¥2,500</div></div>
+        </div>
+        <p class="note">※ B'zコピーバンド7組出演のイベントです。Bizmの出演時刻・OPEN/STARTは確定次第更新します。<br>※ ドリンク代等の会場規定は確認中です。</p>
+        <p class="contact">チケットのご予約・お問い合わせ ▸ <a href="mailto:bizmband@gmail.com">bizmband@gmail.com</a></p>
+      </div>
+      <div class="perforation" aria-hidden="true"></div>
+      <div class="ticket-stub">
+        <div class="admit">ADMIT ONE</div>
+        <div class="stub-date">08.08</div>
+        <div class="barcode" aria-hidden="true"></div>
+        <div class="serial">No. 000136</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEMBERS ===== -->
+<section id="members">
+  <h2 class="sec-head">MEM<span class="accent">BERS</span></h2>
+  <p class="sec-sub">The Band</p>
+  <div class="members-grid">
+    <div class="member"><div class="part">Vo.</div><div class="name">しんご</div><div class="name-en">Shingo</div></div>
+    <div class="member"><div class="part">Gt.</div><div class="name">shima</div><div class="name-en">Guitar</div></div>
+    <div class="member"><div class="part">Ba.</div><div class="name">なべちゃん</div><div class="name-en">Bass</div></div>
+    <div class="member"><div class="part">Dr.</div><div class="name">しまの</div><div class="name-en">Drums</div></div>
+    <div class="member"><div class="part">Key.</div><div class="name">タカ</div><div class="name-en">Keyboard</div></div>
+    <div class="member"><div class="part">Cho.&amp;Vo.</div><div class="name">マヤ</div><div class="name-en">Chorus / Vocal</div></div>
+  </div>
+</section>
+
+<!-- ===== PHOTOS ===== -->
+<section id="photos">
+  <h2 class="sec-head">PHO<span class="accent">TOS</span></h2>
+  <p class="sec-sub">2025.08.02 Koiwa Orpheus</p>
+  <div class="photo-grid" data-folder="assets/photos/live-20250802" data-alt="Bizm 2025.08.02 小岩オルフェウス ライブ写真">
+    <figure><img alt="" loading="lazy"><figcaption class="ph-placeholder">COMING SOON</figcaption></figure>
+    <figure><img alt="" loading="lazy"><figcaption class="ph-placeholder">COMING SOON</figcaption></figure>
+    <figure><img alt="" loading="lazy"><figcaption class="ph-placeholder">COMING SOON</figcaption></figure>
+    <figure><img alt="" loading="lazy"><figcaption class="ph-placeholder">COMING SOON</figcaption></figure>
+    <figure><img alt="" loading="lazy"><figcaption class="ph-placeholder">COMING SOON</figcaption></figure>
+    <figure><img alt="" loading="lazy"><figcaption class="ph-placeholder">COMING SOON</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===== SOUND ===== -->
+<section id="sound">
+  <h2 class="sec-head">LIVE <span class="accent">SOUND</span></h2>
+  <p class="sec-sub">Listen</p>
+  <div class="sound-box">
+    <p class="sound-title">2025.08.02 小岩オルフェウス ライブ<span>YOUTUBE</span></p>
+    <div class="yt-wrap">
+      <iframe src="https://www.youtube.com/embed/83tBixfBKFQ"
+        title="Bizm LIVE 2025.08.02 小岩オルフェウス"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HISTORY ===== -->
+<section id="history">
+  <h2 class="sec-head">HIS<span class="accent">TORY</span></h2>
+  <p class="sec-sub">Live Archive</p>
+  <div class="history">
+    <div class="h-item">
+      <div class="h-date">2026<br>08.08</div>
+      <div class="h-body">
+        <p class="h-title">AARFes Vol.136 B'z Special（出演決定）</p>
+        <p class="h-venue">小岩オルフェウス — 持ち時間40分</p>
+      </div>
+    </div>
+    <div class="h-item">
+      <div class="h-date">2025<br>08.02</div>
+      <div class="h-body">
+        <p class="h-title">初ライブ — AARFes B'z Special（50分出演）</p>
+        <p class="h-venue">小岩オルフェウス — YouTube配信あり</p>
+        <p class="h-set">SETLIST: Go Further ▸ LOVE IS DEAD ▸ JOY ▸ MOTEL ▸ 消えない虹 ▸ メドレー（love me, I love you〜Wonderful Opportunity〜イルミネーション）▸ Juice ▸ ultra soul</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo"><img src="assets/logo/bizm-logo.jpg" alt="Bízm"></div>
+  <p>B'z TRIBUTE BAND Bizm — NEXT LIVE 2026.08.08 SAT @小岩オルフェウス</p>
+  <p style="margin-top:8px;">本サイトはアマチュアバンド Bizm のページです。B'z および所属事務所・レーベルとは一切関係ありません。</p>
+</footer>
+
+<script>
+// 写真: フォルダ内の photo-01.jpg〜photo-24.jpg を自動検出し、
+// 6枠に表示。7枚以上あれば10秒ごとにランダムな1枠を入れ替える。
+document.querySelectorAll('.photo-grid').forEach(function (grid) {
+  var folder = grid.dataset.folder;
+  var altText = grid.dataset.alt || 'Bizm ライブ写真';
+  var figures = Array.prototype.slice.call(grid.querySelectorAll('figure'));
+  var MAX_PROBE = 24;
+  var SWAP_INTERVAL = 10000;
+
+  function probe(n) {
+    return new Promise(function (resolve) {
+      var num = String(n).padStart(2, '0');
+      var src = folder + '/photo-' + num + '.jpg';
+      var img = new Image();
+      img.onload = function () { resolve(src); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+
+  var probes = [];
+  for (var i = 1; i <= MAX_PROBE; i++) probes.push(probe(i));
+
+  Promise.all(probes).then(function (results) {
+    var pool = results.filter(Boolean);
+    if (pool.length === 0) {
+      figures.forEach(function (f) { f.classList.add('noimg'); });
+      return;
+    }
+    // シャッフルして最初の6枚を表示
+    var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; });
+    var shown = [];
+    figures.forEach(function (f, idx) {
+      var img = f.querySelector('img');
+      if (idx < shuffled.length) {
+        img.src = shuffled[idx];
+        img.alt = altText;
+        shown[idx] = shuffled[idx];
+      } else {
+        f.classList.add('noimg');
+      }
+    });
+    // プールが枠数より多いときだけローテーション
+    if (pool.length <= shown.length) return;
+    setInterval(function () {
+      var hidden = pool.filter(function (p) { return shown.indexOf(p) === -1; });
+      if (hidden.length === 0) return;
+      var tile = Math.floor(Math.random() * shown.length);
+      var next = hidden[Math.floor(Math.random() * hidden.length)];
+      var img = figures[tile].querySelector('img');
+      var pre = new Image();
+      pre.onload = function () {
+        img.style.opacity = '0';
+        setTimeout(function () {
+          img.src = next;
+          shown[tile] = next;
+          img.style.opacity = '1';
+        }, 450);
+      };
+      pre.src = next;
+    }, SWAP_INTERVAL);
+  });
+});
+</script>
+
+</body>
+</html>
