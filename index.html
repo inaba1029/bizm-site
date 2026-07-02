@@ -137,6 +137,27 @@ nav a:hover { color: var(--amber); }
 }
 .ticket-main .contact a { color: var(--red); text-decoration: none; word-break: break-all; }
 .ticket-main .contact a:hover { text-decoration: underline; }
+/* フライヤー小窓（画像ファイルがあるときだけJSが表示） */
+.ticket-main { position: relative; }
+.flyer-thumb {
+  position: absolute; top: 16px; right: 16px;
+  width: clamp(80px, 12vw, 116px);
+  padding: 0; border: 3px solid #fff; background: #fff;
+  transform: rotate(3deg); cursor: zoom-in;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  transition: transform .15s;
+}
+.flyer-thumb:hover { transform: rotate(0deg) scale(1.04); }
+.flyer-thumb img { width: 100%; display: block; }
+.flyer-thumb::after {
+  content: "FLYER ⊕"; display: block; text-align: center;
+  font-family: "Anton", sans-serif; font-size: .62rem; letter-spacing: .18em;
+  color: var(--red); padding: 3px 0 1px; background: #fff;
+}
+.flyer-thumb[hidden] { display: none; }
+@media (max-width: 560px) {
+  .flyer-thumb { position: static; transform: rotate(-2deg); margin: 14px 4px 0; display: inline-block; }
+}
 /* ミシン目 */
 .perforation {
   flex: 0 0 0; border-left: 3px dashed rgba(18,16,16,.45);
@@ -233,14 +254,37 @@ nav a:hover { color: var(--amber); }
 /* ===== ライブ履歴 ===== */
 .history { max-width: 720px; }
 .history .h-item {
-  display: grid; grid-template-columns: 130px 1fr; gap: 20px;
+  display: grid; grid-template-columns: 130px 1fr auto; gap: 20px;
   padding: 22px 0; border-bottom: 1px solid rgba(244,239,230,.12);
 }
+.history .h-flyer {
+  width: 88px; align-self: start; padding: 0;
+  border: 2px solid rgba(244,239,230,.25); background: none; cursor: zoom-in;
+  transition: border-color .15s, transform .15s;
+}
+.history .h-flyer:hover { border-color: var(--amber); transform: scale(1.04); }
+.history .h-flyer img { width: 100%; display: block; }
+.history .h-flyer[hidden] { display: none; }
 .history .h-date { font-family: "Anton", sans-serif; color: var(--red); font-size: 1.3rem; line-height: 1.15; }
 .history .h-body .h-title { font-weight: 900; font-size: 1.05rem; }
 .history .h-body .h-venue { color: var(--amber); font-size: .82rem; font-weight: 700; }
 .history .h-body .h-set { margin-top: 10px; color: var(--gray); font-size: .82rem; line-height: 1.9; }
-@media (max-width: 520px) { .history .h-item { grid-template-columns: 1fr; gap: 6px; } }
+@media (max-width: 520px) { .history .h-item { grid-template-columns: 1fr; gap: 6px; } .history .h-flyer { width: 120px; margin-top: 8px; } }
+
+/* ライトボックス（フライヤー拡大） */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10,8,8,.93);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(92vw, 900px); max-height: 88vh; box-shadow: 0 30px 80px rgba(0,0,0,.8); }
+.lightbox .lb-close {
+  position: absolute; top: 10px; right: 18px;
+  background: none; border: none; color: var(--paper);
+  font-size: 2.4rem; line-height: 1; cursor: pointer;
+}
 
 /* ===== フッター ===== */
 footer {
@@ -293,6 +337,9 @@ footer .f-logo img { height: 52px; width: auto; mix-blend-mode: screen; }
         </div>
         <p class="note">※ B'zコピーバンド7組出演のイベントです。Bizmの出演時刻・OPEN/STARTは確定次第更新します。<br>※ ドリンク代等の会場規定は確認中です。</p>
         <p class="contact">チケットのご予約・お問い合わせ ▸ <a href="mailto:bizmband@gmail.com">bizmband@gmail.com</a></p>
+        <button class="flyer-thumb" type="button" data-flyer="assets/flyers/live-20260808" hidden aria-label="フライヤーを拡大表示">
+          <img alt="2026.08.08 AARFes Vol.136 B'z Special フライヤー">
+        </button>
       </div>
       <div class="perforation" aria-hidden="true"></div>
       <div class="ticket-stub">
@@ -359,6 +406,7 @@ footer .f-logo img { height: 52px; width: auto; mix-blend-mode: screen; }
         <p class="h-title">AARFes Vol.136 B'z Special（出演決定）</p>
         <p class="h-venue">小岩オルフェウス — 持ち時間40分</p>
       </div>
+      <button class="h-flyer" type="button" data-flyer="assets/flyers/live-20260808" hidden aria-label="フライヤーを拡大表示"><img alt="2026.08.08 フライヤー"></button>
     </div>
     <div class="h-item">
       <div class="h-date">2025<br>08.02</div>
@@ -367,6 +415,7 @@ footer .f-logo img { height: 52px; width: auto; mix-blend-mode: screen; }
         <p class="h-venue">小岩オルフェウス — YouTube配信あり</p>
         <p class="h-set">SETLIST: Go Further ▸ LOVE IS DEAD ▸ JOY ▸ MOTEL ▸ 消えない虹 ▸ メドレー（love me, I love you〜Wonderful Opportunity〜イルミネーション）▸ Juice ▸ ultra soul</p>
       </div>
+      <button class="h-flyer" type="button" data-flyer="assets/flyers/live-20250802" hidden aria-label="フライヤーを拡大表示"><img alt="2025.08.02 フライヤー"></button>
     </div>
   </div>
 </section>
@@ -376,6 +425,11 @@ footer .f-logo img { height: 52px; width: auto; mix-blend-mode: screen; }
   <p>B'z TRIBUTE BAND Bizm — NEXT LIVE 2026.08.08 SAT @小岩オルフェウス</p>
   <p style="margin-top:8px;">本サイトはアマチュアバンド Bizm のページです。B'z および所属事務所・レーベルとは一切関係ありません。</p>
 </footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img alt="フライヤー拡大表示">
+  <button class="lb-close" type="button" aria-label="閉じる">×</button>
+</div>
 
 <script>
 // 写真: フォルダ内の photo-01.jpg〜photo-24.jpg を自動検出し、
@@ -441,6 +495,43 @@ document.querySelectorAll('.photo-grid').forEach(function (grid) {
     }, SWAP_INTERVAL);
   });
 });
+
+// フライヤー: assets/flyers/live-YYYYMMDD.jpg（または.png）があるときだけ
+// 小窓を表示し、クリックでライトボックス拡大。
+(function () {
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = lightbox.querySelector('img');
+  function openLightbox(src) {
+    lbImg.src = src;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lbImg.src = '';
+    document.body.style.overflow = '';
+  }
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lightbox.hidden) closeLightbox();
+  });
+
+  document.querySelectorAll('[data-flyer]').forEach(function (btn) {
+    var exts = ['.jpg', '.png'];
+    (function tryNext(i) {
+      if (i >= exts.length) return;
+      var src = btn.dataset.flyer + exts[i];
+      var probe = new Image();
+      probe.onload = function () {
+        btn.querySelector('img').src = src;
+        btn.hidden = false;
+        btn.addEventListener('click', function () { openLightbox(src); });
+      };
+      probe.onerror = function () { tryNext(i + 1); };
+      probe.src = src;
+    })(0);
+  });
+})();
 </script>
 
 </body>
