@@ -125,6 +125,12 @@ nav a:hover { color: var(--amber); }
 .ticket-main h3 .dow { font-size: .45em; color: var(--red); }
 .ticket-main .venue { margin-top: 10px; font-weight: 900; font-size: clamp(1rem, 3vw, 1.3rem); }
 .ticket-main .venue small { display: block; font-weight: 500; color: #55504d; font-size: .72em; }
+.official-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.official-links a {
+  font-size: .76rem; font-weight: 700; color: var(--red);
+  text-decoration: none; border-bottom: 1px dotted var(--red);
+}
+.official-links a:hover { border-bottom-style: solid; }
 .ticket-times { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 20px; }
 .ticket-times .t { border-top: 3px solid var(--ink); padding-top: 6px; min-width: 108px; }
 .ticket-times .t .lbl { font-size: .68rem; font-weight: 900; letter-spacing: .25em; color: var(--red); }
@@ -329,6 +335,10 @@ footer .f-logo img { height: 52px; width: auto; mix-blend-mode: screen; }
         <h3>2026.08.08 <span class="dow">SAT</span></h3>
         <p class="venue">小岩オルフェウス
           <small>東京都江戸川区・JR総武線 小岩駅</small>
+        </p>
+        <p class="official-links">
+          <a href="https://orpheusrecords.jp/live/" target="_blank" rel="noopener">会場公式サイト ↗</a>
+          <a href="https://aarfes.com/" target="_blank" rel="noopener">イベント公式 AARFes ↗</a>
         </p>
         <div class="ticket-times">
           <div class="t"><div class="lbl">OPEN</div><div class="val">--:--<small>（確認中）</small></div></div>
